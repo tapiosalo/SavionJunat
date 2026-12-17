@@ -13,7 +13,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        with:
+          # The default package list includes 'tools', which no longer exists.
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
       # Recreates the release keystore and keystore.properties from repository secrets.
       # Without the secrets, the release APK is built unsigned.
