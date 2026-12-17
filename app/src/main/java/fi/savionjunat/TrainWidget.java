@@ -79,7 +79,7 @@ public final class TrainWidget extends AppWidgetProvider {
             if(d.cancelled){status="Peruttu";color=RED;}
             else if(stale){status="Vanha tieto";color=ORANGE;}
             else if(d.unknownDelay){status="Myöh., ei arviota";color=ORANGE;}
-            else if(!d.forecastKnown){status="Aikataulussa";color=LIGHT;}
+            else if(!d.forecastKnown){status="Aikataulu";color=LIGHT;}
             else if(delay>0){status="+"+delay+" min";color=ORANGE;}
             else if(delay<0){status="−"+(-delay)+" min";color=ORANGE;}
             else {status="Ajallaan";color=GREEN;}

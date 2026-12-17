@@ -10,26 +10,26 @@ Widget on oletuksena 4 × 2 ruudun kokoinen. Ylhäällä ovat Savion lähdöt: v
 
 ```
 Saviolta                    Päiv. 10:41  ↻
-Keravalle                    │ Helsinkiin
-K  10:42  Ajallaan · R3      │ K  10:44  Aikataulussa · R4
-K  10:52  +3 min · R3        │ K  10:54  Peruttu
+Keravalle                 │ Helsinkiin
+K  10:42  Ajallaan · R3   │ K  10:44  Aikataulu · R4
+K  10:52  +3 min · R3     │ K  10:54  Peruttu
 ─────────────────────────────────────────────
 Helsingistä Keravalle
-K  10:41  Aikataulussa · R1  │ 10:51  Aikataulussa · R3
-R  10:40  Aikataulussa · R6  │ 11:10  Aikataulussa · R9
-Z  10:45  Aikataulussa · R5  │ 11:45  Aikataulussa · R11
+K  10:41  Aikataulu · R1  │ 10:51  Aikataulu · R3
+R  10:40  Aikataulu · R6  │ 11:10  Aikataulu · R9
+Z  10:45  Aikataulu · R5  │ 11:45  Aikataulu · R11
 ```
 
 Tilat:
 
 - **Ajallaan**: juna lähtee ennusteen mukaan aikataulussa.
 - **+3 min / −1 min**: ennustettu myöhästyminen tai etuajassa lähtö.
-- **Aikataulussa**: reaaliaikaista ennustetta ei ole, joten aika on aikataulun mukainen.
+- **Aikataulu**: reaaliaikaista ennustetta ei ole, joten aika on aikataulun mukainen.
 - **Myöh., ei arviota**: juna on myöhässä, mutta lähtöajasta ei ole arviota.
 - **Peruttu**: lähtö on peruttu.
 - **Vanha tieto**: viimeisin haku epäonnistui, ja näytetty tieto on edellisestä onnistuneesta hausta.
 
-Savion lähdöissä suunta päätellään junan seuraavista pysähdyksistä, joten tieto pysyy oikeana, vaikka junan pääteasema vaihtuisi. Helsingin lähdöt haetaan Helsinki–Kerava-väliltä. Lähtöasemalla junalla ei yleensä ole ennustetta ennen lähtöä, joten Helsingin lähdöissä näkyy useimmiten Aikataulussa.
+Savion lähdöissä suunta päätellään junan seuraavista pysähdyksistä, joten tieto pysyy oikeana, vaikka junan pääteasema vaihtuisi. Helsingin lähdöt haetaan Helsinki–Kerava-väliltä. Lähtöasemalla junalla ei yleensä ole ennustetta ennen lähtöä, joten Helsingin lähdöissä näkyy useimmiten Aikataulu.
 
 ## Päivitys
 
