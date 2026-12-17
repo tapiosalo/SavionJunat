@@ -51,7 +51,9 @@ Android Studiossa valitse File > Open ja projektikansio. Käännä APK valikosta
 
 ### GitHub Actions
 
-Työnkulku `Build Android APK` kääntää APK:n jokaisesta pushista `main`- tai `master`-haaraan, ja sen voi käynnistää myös käsin (Actions > Build Android APK > Run workflow). Valmis APK löytyy ajon Artifacts-kohdasta nimellä `Savion-junat-APK`.
+Työnkulku `Build Android APK` kääntää debug- ja release-APK:n jokaisesta pushista `main`- tai `master`-haaraan, ja sen voi käynnistää myös käsin (Actions > Build Android APK > Run workflow). APK:t löytyvät ajon Artifacts-kohdasta nimillä `savion-junat-debug.apk` ja `savion-junat-release.apk`, eikä niitä tarvitse purkaa.
+
+Release-APK allekirjoitetaan repositorion salaisuuksilla `KEYSTORE_BASE64` (avaintiedosto base64-muodossa), `KEYSTORE_PASSWORD`, `KEY_ALIAS` ja `KEY_PASSWORD`. Jos jokin niistä puuttuu, tuloksena on allekirjoittamaton `savion-junat-release-unsigned.apk`, jota ei voi asentaa.
 
 Debug-APK:n allekirjoitus vaihtuu, jos APK käännetään eri ympäristössä. Silloin vanha sovellus pitää poistaa ennen päivitystä.
 
