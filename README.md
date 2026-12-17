@@ -1,36 +1,41 @@
 # Savion junat
 
-Android-aloitusnäytön widget, joka näyttää kaksi seuraavaa lähijunaa Savion asemalta Keravalle ja Helsinkiin. Jokaisesta lähdöstä näkyy linjatunnus, ennustettu lähtöaika, myöhästyminen tai peruutus ja raide.
+Android-aloitusnäytön widget, joka näyttää kaksi seuraavaa lähijunaa Savion asemalta Keravalle ja Helsinkiin sekä kaksi seuraavaa Helsingistä lähtevää K-, R- ja Z-junaa. Jokaisesta lähdöstä näkyy linjatunnus, ennustettu lähtöaika, myöhästyminen tai peruutus ja raide.
 
 Tiedot tulevat Fintrafficin [Digitraffic-rajapinnasta](https://www.digitraffic.fi/rautatieliikenne/) (CC BY 4.0). Sovellus ei tarvitse tunnuksia eikä sijaintilupaa, eikä siinä ole mainoksia. Ainoat käyttöoikeudet ovat verkkoyhteys ja valinnainen tarkkojen hälytysten lupa.
 
 ## Widget
 
-Widget on oletuksena 4 × 1 ruudun kokoinen. Vasemmalla ovat Keravalle ja oikealla Helsinkiin lähtevät junat, ja jokainen lähtö on yhdellä rivillä:
+Widget on oletuksena 4 × 2 ruudun kokoinen. Ylhäällä ovat Savion lähdöt: vasemmalla Keravalle ja oikealla Helsinkiin. Alla ovat Helsingistä lähtevät K-, R- ja Z-junat, kullakin linjalla oma rivi. Jokainen lähtö on yhdellä rivillä:
 
 ```
 Saviolta                    Päiv. 10:41  ↻
-Keravalle                 │ Helsinkiin
-K  10:42  Ajallaan · R3   │ K  10:44  Aikataulu · R4
-K  10:52  +3 min · R3     │ K  10:54  Peruttu
+Keravalle                    │ Helsinkiin
+K  10:42  Ajallaan · R3      │ K  10:44  Aikataulussa · R4
+K  10:52  +3 min · R3        │ K  10:54  Peruttu
+─────────────────────────────────────────────
+Helsingistä Keravalle
+K  10:41  Aikataulussa · R1  │ 10:51  Aikataulussa · R3
+R  10:40  Aikataulussa · R6  │ 11:10  Aikataulussa · R9
+Z  10:45  Aikataulussa · R5  │ 11:45  Aikataulussa · R11
 ```
 
 Tilat:
 
 - **Ajallaan**: juna lähtee ennusteen mukaan aikataulussa.
 - **+3 min / −1 min**: ennustettu myöhästyminen tai etuajassa lähtö.
-- **Aikataulu**: reaaliaikaista ennustetta ei ole, joten aika on aikataulun mukainen.
+- **Aikataulussa**: reaaliaikaista ennustetta ei ole, joten aika on aikataulun mukainen.
 - **Myöh., ei arviota**: juna on myöhässä, mutta lähtöajasta ei ole arviota.
 - **Peruttu**: lähtö on peruttu.
 - **Vanha tieto**: viimeisin haku epäonnistui, ja näytetty tieto on edellisestä onnistuneesta hausta.
 
-Suunta päätellään junan seuraavista pysähdyksistä, joten tieto pysyy oikeana, vaikka junan pääteasema vaihtuisi.
+Savion lähdöissä suunta päätellään junan seuraavista pysähdyksistä, joten tieto pysyy oikeana, vaikka junan pääteasema vaihtuisi. Helsingin lähdöt haetaan Helsinki–Kerava-väliltä. Lähtöasemalla junalla ei yleensä ole ennustetta ennen lähtöä, joten Helsingin lähdöissä näkyy useimmiten Aikataulussa.
 
 ## Päivitys
 
 Widgetin napautus hakee tiedot heti. Automaattipäivityksen tavoiteväli on noin 15 minuuttia. Jos sovellukselle sallii tarkat hälytykset (Asetukset > Hälytykset ja muistutukset), tavoiteväli on noin 2 minuuttia näytön ollessa päällä ja muulloin 15 minuuttia. Android voi siirtää hälytyksiä, joten tarkkaa päivitysväliä ei voi taata. Sovellus ei herätä laitetta päivittääkseen tietoja.
 
-Jos haku epäonnistuu, widget näyttää viimeisimmän onnistuneen haun tiedot vanhoiksi merkittyinä enintään 30 minuutin ajan.
+Jos haku epäonnistuu, widget näyttää viimeisimmän onnistuneen haun tiedot vanhoiksi merkittyinä enintään 30 minuutin ajan. Savion ja Helsingin lähdöt haetaan erikseen, joten toisen haun epäonnistuminen ei vaikuta toiseen.
 
 ## Kääntäminen
 

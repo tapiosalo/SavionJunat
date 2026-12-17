@@ -16,6 +16,10 @@ public final class TrainWidget extends AppWidgetProvider {
     private static final int LIGHT=0xFFBBC3D6, GREEN=0xFF8EE6AC, ORANGE=0xFFFFC46B, RED=0xFFFF9393;
     private static final int[][] SOUTH={{R.id.south1_time,R.id.south1_status},{R.id.south2_time,R.id.south2_status}};
     private static final int[][] NORTH={{R.id.north1_time,R.id.north1_status},{R.id.north2_time,R.id.north2_status}};
+    private static final int[][][] HKI={
+        {{R.id.hki_k1_time,R.id.hki_k1_status},{R.id.hki_k2_time,R.id.hki_k2_status}},
+        {{R.id.hki_r1_time,R.id.hki_r1_status},{R.id.hki_r2_time,R.id.hki_r2_status}},
+        {{R.id.hki_z1_time,R.id.hki_z1_status},{R.id.hki_z2_time,R.id.hki_z2_status}}};
     static int[] ids(Context c){return AppWidgetManager.getInstance(c).getAppWidgetIds(new ComponentName(c,TrainWidget.class));}
     private static PendingIntent intent(Context c,String action,int request){return PendingIntent.getBroadcast(c,request,new Intent(c,TrainWidget.class).setAction(action),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
     static void request(Context c){c.sendBroadcast(new Intent(c,TrainWidget.class).setAction(REFRESH));}
@@ -49,28 +53,37 @@ public final class TrainWidget extends AppWidgetProvider {
             last=System.currentTimeMillis();prefs.edit().putString("json",fresh).putLong("last",last).apply();
         }catch(Exception e){failed=true;android.util.Log.w("SavionJunat","Tiedon haku epäonnistui",e);}
         if(board==null&&json!=null&&System.currentTimeMillis()-last<=30*60000L){try{board=TrainData.parse(json,Instant.now());}catch(Exception ignored){}}
+        long lastHki=prefs.getLong("last_hki",0);String jsonHki=prefs.getString("json_hki",null);boolean failedHki=false;
+        Map<String,List<TrainData.Departure>> hki=null;
+        try {
+            String fresh=TrainData.fetch(TrainData.HKI_URL); hki=TrainData.parseHelsinki(fresh,Instant.now());
+            lastHki=System.currentTimeMillis();prefs.edit().putString("json_hki",fresh).putLong("last_hki",lastHki).apply();
+        }catch(Exception e){failedHki=true;android.util.Log.w("SavionJunat","Helsingin lähtöjen haku epäonnistui",e);}
+        if(hki==null&&jsonHki!=null&&System.currentTimeMillis()-lastHki<=30*60000L){try{hki=TrainData.parseHelsinki(jsonHki,Instant.now());}catch(Exception ignored){}}
         RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.train_widget);
         v.setOnClickPendingIntent(R.id.root,intent(c,REFRESH,1));v.setOnClickPendingIntent(R.id.refresh,intent(c,REFRESH,1));
         String updated=last==0?"Ei yhteyttä":(failed?"Vanha ":"Päiv. ")+TrainData.CLOCK.format(Instant.ofEpochMilli(last));
         if(board==null)updated="Ei yhteyttä";
         v.setTextViewText(R.id.updated,updated);v.setTextColor(R.id.updated,failed?ORANGE:LIGHT);
-        fill(v,SOUTH,board==null?null:board.south,failed);fill(v,NORTH,board==null?null:board.north,failed);
+        fill(v,SOUTH,board==null?null:board.south,failed,true);fill(v,NORTH,board==null?null:board.north,failed,true);
+        for(int i=0;i<HKI.length;i++)fill(v,HKI[i],hki==null?null:hki.get(TrainData.HKI_LINES[i]),failedHki,false);
         int[] ids=ids(c);if(ids.length>0)AppWidgetManager.getInstance(c).updateAppWidget(ids,v);
     }
-    private static void fill(RemoteViews v,int[][] slots,List<TrainData.Departure> rows,boolean stale){
+    private static void fill(RemoteViews v,int[][] slots,List<TrainData.Departure> rows,boolean stale,boolean showLine){
         for(int i=0;i<slots.length;i++){
             int[] slot=slots[i];TrainData.Departure d=rows!=null&&rows.size()>i?rows.get(i):null;
             if(d==null){v.setTextViewText(slot[0],"—");v.setTextViewText(slot[1],i==0?(rows==null?"Ei tietoa":"Ei lähtöjä"):"");v.setTextColor(slot[1],LIGHT);continue;}
-            v.setTextViewText(slot[0],d.line+"  "+(d.unknownDelay&&!d.cancelled?"– – : – –":TrainData.CLOCK.format(d.displayTime())));
+            String time=d.unknownDelay&&!d.cancelled?"– – : – –":TrainData.CLOCK.format(d.displayTime());
+            v.setTextViewText(slot[0],showLine?d.line+" "+time:time);
             long delay=d.delay(); String status;int color;
             if(d.cancelled){status="Peruttu";color=RED;}
             else if(stale){status="Vanha tieto";color=ORANGE;}
             else if(d.unknownDelay){status="Myöh., ei arviota";color=ORANGE;}
-            else if(!d.forecastKnown){status="Aikataulu";color=LIGHT;}
+            else if(!d.forecastKnown){status="Aikataulussa";color=LIGHT;}
             else if(delay>0){status="+"+delay+" min";color=ORANGE;}
             else if(delay<0){status="−"+(-delay)+" min";color=ORANGE;}
             else {status="Ajallaan";color=GREEN;}
-            if(!d.track.isEmpty()&&!d.cancelled&&!stale&&!d.unknownDelay)status+=" · R"+d.track;
+            if(!d.track.isEmpty()&&!d.cancelled&&!stale&&!d.unknownDelay)status+=(status.isEmpty()?"":" · ")+"R"+d.track;
             v.setTextViewText(slot[1],status);v.setTextColor(slot[1],color);
         }
     }

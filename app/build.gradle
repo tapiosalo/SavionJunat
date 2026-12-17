@@ -1,4 +1,13 @@
 plugins { id 'com.android.application' }
+
+// Release signing reads keystore.properties from the project root (git-ignored).
+// Without it, or while the keystore file doesn't exist, assembleRelease produces an unsigned APK.
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+def releaseKeystore = keystoreProps['storeFile'] ? file(keystoreProps['storeFile']) : null
+def hasReleaseKey = releaseKeystore != null && releaseKeystore.exists()
+
 android {
     namespace 'fi.savionjunat'
     compileSdk 35
@@ -8,6 +17,21 @@ android {
         targetSdk 35
         versionCode 1
         versionName '1.0'
+    }
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile releaseKeystore
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (hasReleaseKey) signingConfig signingConfigs.release
+        }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

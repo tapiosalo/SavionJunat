@@ -6,3 +6,6 @@ local.properties
 .DS_Store
 *.png
 !app/src/**/*.png
+keystore.properties
+*.jks
+*.keystore
