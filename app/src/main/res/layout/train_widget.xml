@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="6dp" android:background="@drawable/widget_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Saviolta" android:textColor="#F5F5FA" android:textSize="14sp" android:textStyle="bold" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Haetaan…" android:textColor="#BBC3D6" android:textSize="10sp" android:singleLine="true" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/refresh" android:layout_width="30dp" android:layout_height="20dp" android:gravity="center" android:text="↻" android:textSize="17sp" android:textColor="#F5F5FA" android:includeFontPadding="false" android:contentDescription="Päivitä junatiedot"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:paddingEnd="6dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Keravalle" android:textColor="#BBC3D6" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+                <TextView android:id="@+id/north1_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="– – : – –" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true"/>
+                <TextView android:id="@+id/north1_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="—" android:textColor="#BBC3D6" android:textSize="10sp" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+                <TextView android:id="@+id/north2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="– – : – –" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true"/>
+                <TextView android:id="@+id/north2_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="—" android:textColor="#BBC3D6" android:textSize="10sp" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:background="#343B50"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Helsinkiin" android:textColor="#BBC3D6" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+                <TextView android:id="@+id/south1_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="– – : – –" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true"/>
+                <TextView android:id="@+id/south1_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="—" android:textColor="#BBC3D6" android:textSize="10sp" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+                <TextView android:id="@+id/south2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="– – : – –" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true"/>
+                <TextView android:id="@+id/south2_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="—" android:textColor="#BBC3D6" android:textSize="10sp" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
