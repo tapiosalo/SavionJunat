@@ -9,29 +9,32 @@ def releaseKeystore = keystoreProps['storeFile'] ? file(keystoreProps['storeFile
 def hasReleaseKey = releaseKeystore != null && releaseKeystore.exists()
 
 android {
-    namespace 'fi.savionjunat'
-    compileSdk 35
+    namespace = 'fi.savionjunat'
+    compileSdk = 35
     defaultConfig {
-        applicationId 'fi.savionjunat'
-        minSdk 26
-        targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        applicationId = 'fi.savionjunat'
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = '1.0'
     }
     signingConfigs {
         if (hasReleaseKey) {
             release {
-                storeFile releaseKeystore
-                storePassword keystoreProps['storePassword']
-                keyAlias keystoreProps['keyAlias']
-                keyPassword keystoreProps['keyPassword']
+                storeFile = releaseKeystore
+                storePassword = keystoreProps['storePassword']
+                keyAlias = keystoreProps['keyAlias']
+                keyPassword = keystoreProps['keyPassword']
             }
         }
     }
     buildTypes {
         release {
-            if (hasReleaseKey) signingConfig signingConfigs.release
+            if (hasReleaseKey) signingConfig = signingConfigs.release
         }
     }
-    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 }

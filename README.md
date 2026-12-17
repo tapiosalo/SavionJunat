@@ -39,7 +39,7 @@ Jos haku epäonnistuu, widget näyttää viimeisimmän onnistuneen haun tiedot v
 
 ## Kääntäminen
 
-Tarvitset JDK 17:n ja Android SDK:n, jossa on platform 35 ja build-tools 35. Projektissa on Gradle-wrapper, joten Gradlea ei tarvitse asentaa erikseen.
+Tarvitset JDK 17:n ja Android SDK:n, jossa on platform 35 ja build-tools 36. Projektissa on Gradle-wrapper, joten Gradlea ei tarvitse asentaa erikseen.
 
 ```
 ./gradlew :app:assembleDebug

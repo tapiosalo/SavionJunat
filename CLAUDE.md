@@ -8,8 +8,8 @@ A single-module Android home-screen widget (package `fi.savionjunat`, plain Java
 
 ## Build
 
-- Requires JDK 17 and Android SDK platform 35 (compileSdk/targetSdk 35, minSdk 26). AGP 8.7.3.
-- Build with the Gradle wrapper (pinned to Gradle 8.9, distribution checksum verified) or via Android Studio:
+- Requires JDK 17 and Android SDK platform 35 (compileSdk/targetSdk 35, minSdk 26). AGP 9.5.3, build-tools 36. `gradle.properties` sets `android.builtInKotlin=false` so AGP 9 does not add kotlin-stdlib (~2 MB) to this pure-Java app; that option is deprecated and goes away in AGP 10.
+- Build with the Gradle wrapper (pinned to Gradle 9.9.4, distribution checksum verified) or via Android Studio:
   ```
   ./gradlew --no-daemon :app:assembleDebug
   ```
